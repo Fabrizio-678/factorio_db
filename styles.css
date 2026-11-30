@@ -42,7 +42,7 @@ html::-webkit-scrollbar {
     background-size: contain !important;
     background-position: center center !important;
     background-repeat: no-repeat !important;
-    /*position: relative;*/
+    position: relative;
 }
 
 .large-factorio-icon:not(.blueprint-book) {
@@ -131,4 +131,12 @@ html::-webkit-scrollbar {
     height: 100%;
     object-fit: contain;
     display: block;
+}
+
+.space-age-badge {
+    width: 16px;
+    height: 16px;
+    left: auto;
+    right: -8px;
+    bottom: -8px;
 }
