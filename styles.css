@@ -12,6 +12,10 @@ html::-webkit-scrollbar {
     --bs-heading-color: #ff7700 !important;
 }
 
+.color-orange-text {
+    color: #ff7700 !important;
+}
+
 @keyframes fadeIn {
     from {
         opacity: 0;
