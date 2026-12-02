@@ -205,7 +205,7 @@ async function getDataBasePosts(pageNum, searchQuery = "") {
     }
 
     // Se hace el fetch al backend
-    return await fetch(/*'http://localhost:5000/backend/posts?'*/'https://engiai.onrender.com/backend/posts?' + parameters.toString())
+    return await fetch('http://localhost:5000/backend/posts?'/*'https://engiai.onrender.com/backend/posts?'*/ + parameters.toString())
         .then(response => {
             // Si la respuesta falla, tira error
             if (!response.ok) {
