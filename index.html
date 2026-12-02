@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" >
+<html lang="es" >
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -41,12 +41,179 @@
             </nav>
         </header>
         <main class="bg-body d-flex w-100 p-4 flex-grow-1 flex-column">
-            <h1>Factorio DataBase</h1>
-            <p>En este sitio web te podrás encontrar con...</p>
-            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Cumque, repellat. Repellendus doloremque neque ex, aut rem laboriosam quod error commodi aperiam labore aliquam voluptas odio vel consequuntur modi distinctio? In?</p>
-        </main>
-        <footer>
+            <div class="w-100 mx-auto" style="max-width: 1100px;">
 
+                <!-- Portada / Presentación -->
+                <section class="d-flex flex-column md:flex-row align-items-center gap-4 py-5 fade-in-slow">
+                    <img src="logo/logo.png" alt="Logo de Factorio DataBase" width="140" height="140">
+                    <div>
+                        <h1 class="color-orange fw-bold mb-2">Factorio DataBase</h1>
+                        <p class="fs-xl mb-3">Planos de la comunidad, información y un asistente con IA: todo lo que necesitás para hacer crecer tu fábrica, en un solo lugar.</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="posts.html" class="btn-solid theme-primary">Explorar planos</a>
+                            <a href="agent.html" class="btn-outline theme-secondary">Hablar con EngiAI</a>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="my-4">
+
+                <!-- ¿Qué es el sitio? -->
+                <section class="py-4">
+                    <h2 class="color-orange mb-3">¿Qué es Factorio DB?</h2>
+                    <p>Factorio DB es un sitio web hecho por y para jugadores de Factorio. Reúne en una base de datos miles de <strong>planos (blueprints)</strong> compartidos por la comunidad en <a href="https://factoriobin.com" target="_blank" rel="noopener">FactorioBin</a> y los presenta de una forma ordenada y fácil de recorrer, junto con la información necesaria para usarlos en tu partida.</p>
+                    <p class="mb-4">La idea es simple: que no tengas que diseñar todo desde cero. Si necesitás una línea de circuitos verdes, una estación de tren o un módulo de ciencia, seguramente alguien ya lo construyó y lo compartió.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <article class="card">
+                            <div class="card-body">
+                                <h4 class="color-orange">Base de planos</h4>
+                                <p class="mb-0">En la sección <a href="posts.html">Posts</a> podés recorrer los planos página por página o saltar a una página al azar para descubrir diseños nuevos.</p>
+                            </div>
+                        </article>
+                        <article class="card">
+                            <div class="card-body">
+                                <h4 class="color-orange">Búsqueda y detalle</h4>
+                                <p class="mb-0">Buscá un plano por nombre y abrilo para ver su descripción, imagen, versión del juego, autor, fecha de publicación, materiales necesarios y el string listo para copiar.</p>
+                            </div>
+                        </article>
+                        <article class="card">
+                            <div class="card-body">
+                                <h4 class="color-orange">EngiAI</h4>
+                                <p class="mb-0"><a href="agent.html">EngiAI</a> es un asistente con inteligencia artificial para consultar dudas sobre el juego. También tiene modos de preguntas de Sí o No y de opción múltiple para poner a prueba lo que sabés.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- ¿Qué es Factorio? -->
+                <section class="py-4">
+                    <h2 class="color-orange mb-3">¿Qué es Factorio?</h2>
+                    <p><strong>Factorio</strong> es un videojuego de construcción y gestión de fábricas desarrollado por el estudio checo <strong>Wube Software</strong>. Salió en acceso anticipado en 2016 y lanzó su versión 1.0 en agosto de 2020. Con el tiempo se convirtió en uno de los juegos de automatización más reconocidos.</p>
+                    <p>Jugás como un ingeniero que hace un aterrizaje forzoso en un planeta desconocido. Para escapar tenés que construir, a partir de recursos básicos, una fábrica cada vez más grande y automatizada, capaz de producir un cohete. En el camino aparecen problemas de logística, energía y producción que hay que resolver con ingenio.</p>
+
+                    <h4 class="mt-4 mb-3">El ciclo de juego</h4>
+                    <ol class="mb-0">
+                        <li class="mb-1"><strong>Extraer:</strong> colocás taladros sobre yacimientos de hierro, cobre, carbón, piedra y otros recursos.</li>
+                        <li class="mb-1"><strong>Procesar:</strong> fundís los minerales en hornos para obtener placas y, más adelante, refinás petróleo.</li>
+                        <li class="mb-1"><strong>Automatizar:</strong> conectás todo con cintas transportadoras, insertadores y ensambladores para que la fábrica produzca sola.</li>
+                        <li class="mb-1"><strong>Investigar:</strong> fabricás paquetes de ciencia que los laboratorios consumen para desbloquear nuevas tecnologías.</li>
+                        <li class="mb-1"><strong>Defender:</strong> la contaminación de tu fábrica atrae a los nativos del planeta (mordedores y escupidores), que evolucionan con el tiempo.</li>
+                        <li class="mb-1"><strong>Expandir:</strong> llevás tu fábrica a otra escala con trenes, robots y energía solar o nuclear, hasta lanzar el cohete.</li>
+                    </ol>
+                </section>
+
+                <!-- Space Age -->
+                <section class="py-4">
+                    <h2 class="color-orange mb-3">Factorio: Space Age</h2>
+                    <p>En octubre de 2024 se lanzó <strong>Space Age</strong>, la expansión oficial del juego. Con ella, lanzar el cohete deja de ser el final: construís plataformas espaciales que viajan entre planetas, cada uno con sus propios recursos, desafíos y tecnologías (Vulcanus, Fulgora, Gleba y Aquilo). Además suma el sistema de <strong>calidad</strong> para objetos y máquinas, y los <strong>rieles elevados</strong>.</p>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex flex-row align-items-center gap-3">
+                                <img src="images/space_age_badge/16px-Space_age_icon.png" alt="Ícono de Space Age" width="32" height="32">
+                                <p class="mb-0">En la sección de Posts, los planos que necesitan la expansión Space Age están marcados con este ícono. Así sabés de antemano si vas a poder usarlos en tu partida.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Planos -->
+                <section class="py-4">
+                    <h2 class="color-orange mb-3">¿Qué es un plano?</h2>
+                    <p>Un <strong>plano</strong> (o <em>blueprint</em>) es una copia de una parte de una fábrica que se puede guardar y volver a construir en cualquier lugar. Los planos se pueden compartir como un texto, el <strong>string del plano</strong>, que contiene toda la información del diseño. También existen los <strong>libros de planos</strong>, que agrupan varios planos en uno solo.</p>
+
+                    <h4 class="mt-4 mb-3">Cómo usar un plano de Factorio DB</h4>
+                    <ol class="mb-0">
+                        <li class="mb-1">Entrá a <a href="posts.html">Posts</a> y buscá el plano que necesitás.</li>
+                        <li class="mb-1">Hacé clic en el post para ver toda su información: descripción, imagen y materiales necesarios para construirlo.</li>
+                        <li class="mb-1">Copiá el string del plano con el botón de copiar.</li>
+                        <li class="mb-1">En Factorio, usá el botón <strong>Importar string</strong> de la barra de accesos rápidos y pegá el texto.</li>
+                        <li class="mb-1">Colocá el plano en el mapa y construilo a mano o dejá que los robots de construcción hagan el trabajo.</li>
+                    </ol>
+                </section>
+
+                <!-- Conceptos básicos -->
+                <section class="py-4">
+                    <h2 class="color-orange mb-3">Conceptos básicos</h2>
+                    <p class="mb-4">Si recién empezás, estos son algunos de los elementos que más vas a ver en los planos:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <article class="card">
+                            <div class="card-body">
+                                <h5 class="color-orange">Cintas transportadoras</h5>
+                                <p class="mb-0">Mueven objetos de forma continua de un punto a otro de la fábrica.</p>
+                            </div>
+                        </article>
+                        <article class="card">
+                            <div class="card-body">
+                                <h5 class="color-orange">Insertadores</h5>
+                                <p class="mb-0">Brazos mecánicos que toman objetos de un lugar y los colocan en otro, por ejemplo de una cinta a una máquina.</p>
+                            </div>
+                        </article>
+                        <article class="card">
+                            <div class="card-body">
+                                <h5 class="color-orange">Ensambladores</h5>
+                                <p class="mb-0">Máquinas que fabrican objetos automáticamente a partir de sus ingredientes.</p>
+                            </div>
+                        </article>
+                        <article class="card">
+                            <div class="card-body">
+                                <h5 class="color-orange">Paquetes de ciencia</h5>
+                                <p class="mb-0">Se consumen en los laboratorios para investigar tecnologías nuevas.</p>
+                            </div>
+                        </article>
+                        <article class="card">
+                            <div class="card-body">
+                                <h5 class="color-orange">Trenes</h5>
+                                <p class="mb-0">Transportan grandes cantidades de recursos a largas distancias entre estaciones.</p>
+                            </div>
+                        </article>
+                        <article class="card">
+                            <div class="card-body">
+                                <h5 class="color-orange">Robots</h5>
+                                <p class="mb-0">Los logísticos reparten objetos entre cofres y los de construcción levantan los planos por vos.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Preguntas frecuentes -->
+                <section class="py-4">
+                    <h2 class="color-orange mb-3">Preguntas frecuentes</h2>
+                    <div class="accordion">
+                        <details class="accordion-item">
+                            <summary class="accordion-header">¿De dónde salen los planos?</summary>
+                            <div class="accordion-body">
+                                <p class="mb-0">Fueron publicados por jugadores en <a href="https://factoriobin.com" target="_blank" rel="noopener">FactorioBin</a> y recopilados en una base de datos pública. Cada post tiene un enlace a su publicación original, con el ID del post.</p>
+                            </div>
+                        </details>
+                        <details class="accordion-item">
+                            <summary class="accordion-header">¿Los planos funcionan en cualquier versión del juego?</summary>
+                            <div class="accordion-body">
+                                <p class="mb-0">No siempre. Cada post indica la versión de Factorio con la que se creó el plano y si requiere Space Age. Los planos de versiones antiguas pueden usar objetos que ya no existen o que cambiaron.</p>
+                            </div>
+                        </details>
+                        <details class="accordion-item">
+                            <summary class="accordion-header">¿Por qué a veces los posts tardan en cargar?</summary>
+                            <div class="accordion-body">
+                                <p class="mb-0">Las consultas a la base de datos pasan por un servidor que se pone en pausa cuando no se usa. La primera carga puede tardar unos segundos mientras se vuelve a activar.</p>
+                            </div>
+                        </details>
+                        <details class="accordion-item">
+                            <summary class="accordion-header">¿Es un sitio oficial de Factorio?</summary>
+                            <div class="accordion-body">
+                                <p class="mb-0">No. Factorio DB es un proyecto independiente hecho por fans, sin relación con Wube Software.</p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+        <footer class="w-100 bg-2 p-4">
+            <div class="w-100 mx-auto text-center" style="max-width: 1100px;">
+                <p class="fs-sm mb-1">Factorio DataBase: proyecto independiente hecho por fans.</p>
+                <p class="fs-xs fg-emphasis-secondary mb-0">Factorio es una marca registrada de Wube Software. Los planos pertenecen a sus autores y provienen de <a href="https://factoriobin.com" target="_blank" rel="noopener">FactorioBin</a>.</p>
+            </div>
         </footer>
         <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
     </body>

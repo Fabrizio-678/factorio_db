@@ -1,58 +1,85 @@
+/* 
+ * En este script está todo lo relacionado con las llamadas a la IA que responde preguntas de Factorio.
+ * Esta responde en formato Markdown, por lo que es necesario pasarlo a formato HTML.
+ * Por eso utilizo marked, la cual se trata de una librería de JavaScript para hacer este pasaje
+ * Su renderizador que viene por defecto no era capaz de pasarlo de forma total ya que habían unos cuantos errores.
+ * Por ello es que hice uno personalizado justo aquí abajo.
+ */
+
+// Con esto, marked tiene un renderizador predeterminado de formato Markdown a HTML
 const customRender = {
-    heading(token) {
+    heading(token) { // En caso de ser una etiqueta heading...
+        // Extrae el texto limpio corroborando el tipo de variable de token.
+        // Si es un 'string' plano, entonces se guarda el token entero, por el contrario, se guarda el text de token.
+        // Esto se hace porque en versiones antiguas se usaba directamente un string, mientras que en versiones más modernas, marked devuelve directamente un objeto (token).
+        // (Esto sucederá en el resto de casos de la misma manera).
         const text = typeof token === 'string' ? token : (token.text || '');
+        // Se extrae la profundidad del heading, es decir, si se trata de un h1, h2, h3, etc.
         const level = token.depth || 1;
 
-        // Procesa formato en línea dentro de los títulos (ej: ### **Título**)
+        // Procesa formato en línea dentro de los títulos (ej: ### **Título**).
+        // Esto hace que si hay negrita dentro de un título no se lo envuelva en una etiqueta <p>.
         const textoFormateado = marked.parseInline(text);
 
-        // Clases de Bootstrap según la jerarquía del título
+        // Diccionario que asigna clases de Bootstrap según la jerarquía del heading.
         const clases = {
-            1: "h1 fs-2 fw-bold text-light fg-info mt-4 mb-3 border-bottom pb-2 d-block",
-            2: "h2 fs-3 fw-bold text-light mt-4 mb-3 d-block",
+            1: "h1 fs-2 fw-bold text-light fg-danger mt-4 mb-3 border-bottom pb-2 d-block",
+            2: "h2 fs-3 fw-bold text-light color-orange mt-4 mb-3 d-block",
             3: "h3 fs-4 fw-semibold color-orange mt-4 mb-2 d-block", // Evita solapamiento con d-block
             4: "h4 fs-5 fw-semibold fg-warning mt-3 mb-2 d-block"
-        }; // No se incluye h5 por si hay h6 y para determinar el mínimo
-        const claseElegida = clases[level] || "h5 text-light mt-2 mb-2 d-block";
+        };
+        // Si la etiqueta resulta un h5 o h6 (que no se encuentran en el diccionario), le aplica directamente clases por defecto de un h5 para establecer un límite de jerarquía de headings
+        const claseElegida = clases[level] || "h5 text-light fg-warning mt-2 mb-2 d-block";
+        // Construye la etiqueta final y la devuelve
         return `<h${level} class="${claseElegida}">${textoFormateado}</h${level}>`
     },
-    paragraph(token) {
+    paragraph(token) { // En caso de ser un paragraph...
+        // Se extrae el texto crudo directamente del token recibido.
         const text = typeof token === 'string' ? token : (token.text || '');
-        // Procesa negritas (**), cursivas (*) y enlaces ([...]) dentro de los párrafos
+        // Convierte negritas (**), cursivas (*) o enlaces ([texto](url)) que se encuentren dentro de los párrafos.
         const textoFormateado = marked.parseInline(text);
+        // Devuelve directamente la etiqueta construida del paragraph
         return `<p class="mb-3 text-light-50 lh-base d-block">${textoFormateado}</p>`;
     },
-    list(token) {
+    list(token) { // En caso de ser una lista...
+        // Detecta si es que dicha lista se trata de una ordenada (ol) o descordenada (ul)
         const tag = token.ordered ? "ol" : "ul";
-        // Compatibilidad si 'token' es enviado como string directo
+        // Medida de seguridad para detectar en caso de que ya se reciba directamente el texto plano ya procesado.
         if (typeof token === 'string') {
             return `<${tag} class="mb-3 ps-4 text-light">${token}</${tag}>`;
         }
 
-        // Procesa cada elemento de la lista (token.items)
+        // Procesa cada elemento de la lista (token.items) con map()
         const body = (token.items || []).map(item => {
             // Parsear el texto interno por si contiene **negritas**, *cursivas* o enlaces
             const textoItem = marked.parseInline(item.text || '');
+            // Envuelve y devuelve cada ítem que encuentra dentro de una etiqueta <li>
             return `<li class="mb-1">${textoItem}</li>`;
-        }).join('');
+        }).join(''); // Se unen con join() todos los <li> en un solo bloque de texto sin comas.
 
+        // Devuelve a todos los <li> que se encontraron anteriormente para meterlos en la eqiqueta final de la lista (<ol> o <ul>).
         return `<${tag} class="mb-3 ps-4 text-light">${body}</${tag}>`;
     },
-    image(item){
+    image(item){ // En caso de ser una imagen...
+        // Se obtiene la URL o href de la imagen, su texto emergente y el texto alternativo
         const href = item.href || item;
         const title = item.title || "";
         const text = item.text || "";
+        // Devuelve la imagen ya armada en una etiqueta HTML y con clases de Bootstrap
         return `<img src="${href}" alt="${text}" title="${title}" class="img-fluid rounded my-3 d-block mx-auto shadow-sm">`;
     },
-    hr() {
+    hr() { // en caso de ser un hr...
+        // Cuando el Markdown tiene '---', dibuja una línea divisoria sutil (<hr>).
         return `<hr class="my-4 border-secondary opacity-50">`;
     },
-    blockquote(item) {
+    blockquote(item) { // En caso de ser una cita textual...
+        // Cuando el Markdown empieza con '>', crea un bloque de cita con borde azul a la izquierda.
         const text = item.text || item;
-        return `<blockquote class="blockquote ps-3 border-start border-3 border-primary text-muted my-3">${text}</blockquote>`;
+        return `<blockquote class="blockquote ps-3 border-start border-3 border-primary text-muted my-3">${marked.parseInline(text)}</blockquote>`;
     }
 }
 
+// Preguntas de si o no
 const yesOrNoQuestions = [
     {
         pregunta: "¿Los hornos permiten fundir minerales para convertirlos en placas?",
@@ -256,7 +283,7 @@ const yesOrNoQuestions = [
     }
 ];
 
-
+// Preguntas de multiple choice
 const multipleChoiceQuestions = [
     {
         pregunta: "¿Qué máquina se utiliza para extraer minerales del suelo?",
@@ -410,19 +437,25 @@ const multipleChoiceQuestions = [
     }
 ];
 
-// Aplicar el render personalizado a Marked
+// Aplicar el render personalizado a Marked para que ignore su renderizador predeterminado
 marked.use({ renderer: customRender });
 
-async function enviarMensaje(){
-    const inputUsuario = document.getElementById("user-input");
+// Función para enviar mensaje a EngiAI
+async function sendMessage(){
+    // Constantes para guardar el input donde el usuario le escribe a la IA, el contenedor de los mensajes y el texto del usuario.
+    const inputUser = document.getElementById("user-input");
     const chatBot = document.getElementById("bot-chat");
-    const texto = inputUsuario.value.trim();
+    const text = inputUser.value.trim();
 
-    if (!texto) return;
+    // Si no hay texto, entonces se cancela el envío del mensaje porque no hay nada que mandar
+    if (!text) return;
 
-    chatBot.innerHTML += `<div class="rounded-8 bg-2 w-fit ms-auto p-4">${texto}</div>`;
-    inputUsuario.value = "";
+    // Se crea un contenedor adentro del chat para mostrar el mensaje del usuario y se borra completamente el input
+    chatBot.innerHTML += `<div class="rounded-8 bg-2 w-fit ms-auto p-4">${text}</div>`;
+    inputUser.value = "";
 
+    // Ahora se crea un contenedor donde van unos indicadores de pensamiento (que la IA está pensando) y se generan 3 con el for más abajo.
+    // Todo esto se hace con clases de Bootstrap.
     chatBot.innerHTML += `<div id="container-spinners"></div>`;
     const spinnerContainer = document.getElementById('container-spinners');
 
@@ -434,32 +467,46 @@ async function enviarMensaje(){
     }
 
     try{
+        // Se hace un fetch para enviar el mensaje del usuario hacia un backend python que gestiona las peticiones.
+        // Se realiza un POST y se colocan headers para indicarle de que el mensaje está en formato JSON.
         const respuesta = await fetch("http://127.0.0.1:5000/api/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json"}, //, "ngrok-skip-browser-warning": "true" },
-            body: JSON.stringify({ message: texto })
+            body: JSON.stringify({ message: text })
         });
 
+        // Se guarda la data recibida de la respuesta en formato Markdown
         const data = await respuesta.text();
         
+        // Se parsea la respuesta de Markdown a HTML y se muestra la respuesta en el chat
         const htmlRespuesta = marked.parse(data);
         chatBot.innerHTML += `<div class="w-100 p-4">${htmlRespuesta}</div>`;
 
         // Auto-scroll
         chatBot.scrollTop = chatBot.scrollHeight;
-    } catch (error) {
+    } catch (error) { // Si hay error, entonces se muestra un mensaje en el chat de que no se pudo conectar con EngiAI y se imprime un mensaje de error en consola
         chatBot.innerHTML += `<div class="w-100 p-4">Error al conectar con EngiAI.</div>`;
         console.error(`Error exacto de conexión: ${error}`);
     }
 
+    // Se selecciona el contenedor de los indicadores de pensamiento y se quitan una vez que EngiAI haya respondido
     document.querySelectorAll('div.spinner-grow.me-1').forEach((e) => {e.remove()});
 }
 
+/* 
+ * ATENCIÓN - Una cosa importante a tener en cuenta es que las funciones makeYesOrNoQuestion() y makeMultipleChoiceQuestion()
+ * son casi idénticas y usan el propio chat del bot aunque sin nada dentro para mostrar preguntas.
+ */
+
+// Función que se encarga de hacer preguntas de si o no
 function makeYesOrNoQuestion(){
     const botChat = document.getElementById('bot-chat');
-
+    
+    // Se limpia el chat
     botChat.innerHTML = "";
-    if (document.getElementById('yesOrNoQuestions').classList.contains('active')) {
+    // Se pregunta de si el botón de #yesOrNoQuestions fue activado por el usuario o no
+    if (document.getElementById('yesOrNoQuestions').classList.contains('active')) { // En caso de que haya sido activado...
+        // Se crea un número aleatorio de entre 49 y 0 para preguntar una de las preguntas de yesOrNoQuestions de forma aleatoria
         let questionNumber = Math.floor(Math.random() * (49 - 0 + 1)) + 0;
         botChat.innerHTML = `<div class="w-100 p-4">
         <p class="fs-xl">${yesOrNoQuestions[questionNumber].pregunta}</p>
@@ -469,6 +516,7 @@ function makeYesOrNoQuestion(){
         </div>
         </div>`;
 
+        // Se seleccionan todos los botones de respuesta con un forEach y se les agrega un evento de escucha de clicks que corrobora si la respuesta del usuario era correcta o no.
         botChat.querySelectorAll('.answer-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 if (e.target.classList.contains('answer-btn')) {
@@ -487,11 +535,15 @@ function makeYesOrNoQuestion(){
     }
 }
 
+// Función que se encarga de hacer preguntas de multiple choice
 function makeMultipleChoiceQuestion(){
     const botChat = document.getElementById('bot-chat');
 
+    // Se limpia el chat
     botChat.innerHTML = "";
-    if (document.getElementById('multipleChoice').classList.contains('active')) {
+    // Se pregunta de si el botón de #yesOrNoQuestions fue activado por el usuario o no
+    if (document.getElementById('multipleChoice').classList.contains('active')) { // En caso de que haya sido activado...
+        // Se crea un número aleatorio de entre 49 y 0 para preguntar una de las preguntas de yesOrNoQuestions de forma aleatoria
         let questionNumber = Math.floor(Math.random() * (29 - 0 + 1)) + 0;
         botChat.innerHTML = `<div class="w-100 p-4">
         <p class="fs-xl">${multipleChoiceQuestions[questionNumber].pregunta}</p>
@@ -503,33 +555,36 @@ function makeMultipleChoiceQuestion(){
         </div>
         </div>`;
 
+        // Se seleccionan todos los botones de respuesta con un forEach y se les agrega un evento de escucha de clicks que corrobora si la respuesta del usuario era correcta o no.
         botChat.querySelectorAll('.answer-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 if (e.target.classList.contains('answer-btn')) {
                     if (e.target.textContent.trim() === multipleChoiceQuestions[questionNumber].respuesta) {
                         botChat.querySelector('div').innerHTML += `<h4 class="fg-success mt-12 fs-xl mb-5">¡Correcto!</h4>
-                        <button type="button" class="btn" onclick="makeMultipleChoiceQuestion()">Siguiente pregunta</button>`
+                        <button type="button" class="btn" onclick="makeMultipleChoiceQuestion()">Siguiente pregunta</button>`;
                     } else {
                         botChat.querySelector('div').innerHTML += `<h4 class="fg-danger mt-12 fs-xl mb-5">¡Incorrecto!</h4>
                         <p class="mb-6">La respuesta correcta era ${multipleChoiceQuestions[questionNumber].respuesta}</p>
-                        <button type="button" class="btn" onclick="makeMultipleChoiceQuestion()">Vuelve a intentarlo</button>`
+                        <button type="button" class="btn" onclick="makeMultipleChoiceQuestion()">Vuelve a intentarlo</button>`;
                     }
                     botChat.querySelectorAll('.answer-btn').forEach(btn => btn.disabled = true);
                 }
-            })
+            });
         });
     }
 }
 
-// Detección de tecla 'Enter' en el agente de IA
+// Detección de tecla 'Enter' en el input del usuario para escribirle a EngiAI
 document.getElementById("user-input").addEventListener('keydown', (event) => {
     if (event.key === 'Enter'){
-        enviarMensaje()
+        sendMessage();
     }
 });
 
-document.getElementById("button-send").addEventListener('click', enviarMensaje)
+// Se le coloca como alternativa para enviar el mensaje del usuario un evento de escucha a un botón de 'Enviar'.
+document.getElementById("button-send").addEventListener('click', sendMessage);
 
+// Estos dos eventos se encargan de leer los clicks del usuario en la activación y desactivación del menú Drawer.
 document.querySelector('[aria-label="Close EngiAI Menu"]').addEventListener('click', () => {
     document.getElementById('drawerAI').close();
 });
@@ -538,23 +593,24 @@ document.querySelector('[aria-label="Open EngiAI Menu"]').addEventListener('clic
     document.getElementById('drawerAI').showModal();
 });
 
+// Se añade un evento de escucha de clicks para saber qué seleccionó el usuario dentro del menú Drawer para actuar frente a ello
 document.querySelector("div.nav.nav-pills.navbar-nav").addEventListener('click', (e) => {
     if (!e.target.classList.contains('active')){
         e.target.classList.add('active');
         switch (e.target.id) {
-            case "normalConversation":
+            case "normalConversation": // En caso de que fue el botón de una conversación normal para hablar con EngiAI...
                 document.getElementById('yesOrNoQuestions').classList.remove('active');
                 document.getElementById('multipleChoice').classList.remove('active');
                 document.getElementById("user-input").disabled = false;
                 document.getElementById('bot-chat').innerHTML = "";
                 break;
-            case "yesOrNoQuestions":
+            case "yesOrNoQuestions": // En caso de que fue el botón de preguntas de si o no...
                 document.getElementById('normalConversation').classList.remove('active');
                 document.getElementById('multipleChoice').classList.remove('active');
                 document.getElementById("user-input").disabled = true;
                 makeYesOrNoQuestion();
                 break;
-            case "multipleChoice":
+            case "multipleChoice": // En caso de que fue el botón de preguntas de tipo multiple choice (4 opciones)...
                 document.getElementById('normalConversation').classList.remove('active');
                 document.getElementById('yesOrNoQuestions').classList.remove('active');
                 document.getElementById("user-input").disabled = true;
