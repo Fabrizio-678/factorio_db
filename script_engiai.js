@@ -491,6 +491,7 @@ async function sendMessage(){
 
     // Se selecciona el contenedor de los indicadores de pensamiento y se quitan una vez que EngiAI haya respondido
     document.querySelectorAll('div.spinner-grow.me-1').forEach((e) => {e.remove()});
+    document.querySelector('div#container-spinners').remove();
 }
 
 /* 
